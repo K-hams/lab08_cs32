@@ -68,7 +68,7 @@ void count_letters_threaded(int *counts, char *letters, int num_chars, int num_t
 void *threaded_tally(void *argument) {
     tally_arg *arg = argument;
 
-    int local[26] = {0};
+    int local[25] = {0};
 
     
     for (int i = arg->start; i < arg->end; i++) {
@@ -80,7 +80,7 @@ void *threaded_tally(void *argument) {
     }
 
     pthread_mutex_lock(arg->lock);
-    for (int j = 0; j < 26; j++)
+    for (int j = 0; j < 25; j++)
         arg->counts[j] += local[j];
     pthread_mutex_unlock(arg->lock);
     return NULL;
